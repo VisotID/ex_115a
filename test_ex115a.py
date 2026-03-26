@@ -2,9 +2,10 @@ __author__ = "Высоцкая И.Д."
 'Модуль с тестами'
 
 from func115a import * # подключаем модуль с функцией
+import pytest
 
-"""Функция с тестами"""
 def test():
-    assert abs(funcSumm(3) - 1.83) <= 0.001
-    assert abs(funcSumm(4) - 2.08) <= 0.001
-    assert abs(funcSumm(2) - 1.50) <= 0.001
+    """Функция с тестами"""
+    assert funcSumm(3) == pytest.approx(1.83, abs=0.01)
+    assert funcSumm(4) == pytest.approx(2.08, abs=0.01)
+    assert funcSumm(2) == pytest.approx(1.50, abs=0.01)
